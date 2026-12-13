@@ -1,0 +1,12 @@
+{
+  "brand": "CRAB4U  ·  AI THIS WEEK",
+  "scenes": [
+    {"type": "hook", "dur": 4.5, "line1": "What is an", "line2": "AI agent?", "sub": "And how is it different from a chatbot?"},
+    {"type": "point", "dur": 6.0, "kicker": "The short answer", "title": "A chatbot answers. An agent acts.", "body": "An agent can plan steps, use tools such as a browser or your files, and keep going until the task is done.", "note": "You still decide what it is allowed to do."},
+    {"type": "compare", "dur": 6.5, "kicker": "Example", "title": "Booking a meeting", "a_label": "Chatbot", "a_text": "Here are some times you could suggest to Sam.", "b_label": "Agent", "b_text": "Checks both calendars, then sends Sam an invite."},
+    {"type": "stat", "dur": 5.0, "kicker": "Why it matters", "number": "3", "label": "questions to ask before you let an agent act for you", "source": "Next: what are they?"},
+    {"type": "steps", "dur": 6.5, "kicker": "Before you say yes", "title": "Ask these first", "items": ["What can it see?", "What can it change or send?", "Does it check with me before acting?"]},
+    {"type": "cta", "dur": 6.0, "headline": "Want AI text that reads like a person?", "big": "HumaniseA", "sub": "Free instructions for ChatGPT, Claude, Gemini and Copilot", "pill": "github.com/crab4uin/humanisea", "small": "Link in the description"},
+    {"type": "end", "dur": 4.0, "kicker": "New every Saturday", "title": "Follow for one AI topic a week", "pill": "Subscribe", "credit": "Made by Crab4u", "small": ""}
+  ]
+}
