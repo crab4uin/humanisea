@@ -26,6 +26,7 @@ WHITE = (0.96, 0.95, 0.92); GREY = (0.62, 0.66, 0.74)
 CORAL = (1.0, 0.45, 0.38); RED = (0.93, 0.33, 0.33); GREEN = (0.30, 0.80, 0.55)
 DARK = (0.06, 0.08, 0.13)
 FONT, FONT_HEAVY = "Inter", "Inter Display"
+BRAND_Y = 210
 
 def ease(x):
     x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
@@ -166,7 +167,7 @@ def frame(spec, sc, t, first):
     d = sc["dur"]; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
     ctx.set_source_surface(BG); ctx.paint()
     setfont(ctx, 34, True); b = spec.get("brand", "")
-    ctx.set_source_rgba(*GREY, .85); ctx.move_to((W - tw(ctx, b)) / 2, 210); ctx.show_text(b)
+    ctx.set_source_rgba(*GREY, .85); ctx.move_to((W - tw(ctx, b)) / 2, BRAND_Y); ctx.show_text(b)
     DRAW[sc["type"]](ctx, t, sc)
     fade = 0.0
     if t < .25: fade = 1 - t / .25
@@ -210,26 +211,38 @@ def music(path, dur):
     w = wave.open(path, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
     w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
 
-if __name__ == "__main__":
-    spec = json.load(open(sys.argv[1])); mode, out = sys.argv[2], sys.argv[3]
+def main(argv):
+    global W, H, BG, DRAW, BRAND_Y
+    spec = json.load(open(argv[1])); mode, out = argv[2], argv[3]
+    if spec.get("format") == "landscape":
+        import landscape; landscape.install(sys.modules[__name__])
     scenes = spec["scenes"]
+    if mode == "thumbnail":
+        import landscape; landscape.thumbnail(sys.modules[__name__], spec["thumbnail"], out); print("done", out); return
     if mode == "preview":
         os.makedirs(out, exist_ok=True); paths = []
         for i, sc in enumerate(scenes):
             p = os.path.join(out, f"scene_{i:02d}.png"); frame(spec, sc, sc["dur"] - .4, False).write_to_png(p); paths.append(p)
         from PIL import Image
-        ims = [Image.open(p).convert("RGB").resize((270, 480)) for p in paths]
-        cols = 5; rows = (len(ims) + cols - 1) // cols; m = Image.new("RGB", (270 * cols, 480 * rows))
-        for i, im in enumerate(ims): m.paste(im, ((i % cols) * 270, (i // cols) * 480))
+        tw_, th_ = (384, 216) if W > H else (270, 480)
+        ims = [Image.open(p).convert("RGB").resize((tw_, th_)) for p in paths]
+        cols = 4 if W > H else 5; rows = (len(ims) + cols - 1) // cols; m = Image.new("RGB", (tw_ * cols, th_ * rows))
+        for i, im in enumerate(ims): m.paste(im, ((i % cols) * tw_, (i // cols) * th_))
         m.save(os.path.join(out, "contact.png"))
-    else:
-        tmpd = tempfile.mkdtemp(); files = []
-        for i, sc in enumerate(scenes):
-            f = os.path.join(tmpd, f"s{i:02d}.mp4"); render_scene(spec, sc, i == 0, f); files.append(f)
-        lst = os.path.join(tmpd, "list.txt"); open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
-        silent = os.path.join(tmpd, "silent.mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
-        total = sum(sc["dur"] for sc in scenes); wav = os.path.join(tmpd, "m.wav"); music(wav, total + 1)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                        "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
-        shutil.rmtree(tmpd); print(f"done {out} {total:.1f}s")
+        return
+    tmpd = tempfile.mkdtemp(); files = []; chapters = []; tsum = 0.0
+    for i, sc in enumerate(scenes):
+        if sc.get("chapter"): chapters.append((tsum, sc["chapter"]))
+        f = os.path.join(tmpd, f"s{i:02d}.mp4"); render_scene(spec, sc, i == 0, f); files.append(f); tsum += sc["dur"]
+    lst = os.path.join(tmpd, "list.txt"); open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    silent = os.path.join(tmpd, "silent.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
+    wav = os.path.join(tmpd, "m.wav"); music(wav, tsum + 1)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
+    shutil.rmtree(tmpd); print(f"done {out} {tsum:.1f}s")
+    for t0, name in chapters:
+        print(f"CHAPTER {int(t0)//60}:{int(t0)%60:02d} {name}")
+
+if __name__ == "__main__":
+    main(sys.argv)

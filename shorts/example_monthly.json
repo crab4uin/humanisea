@@ -1,0 +1,16 @@
+{
+  "format": "landscape",
+  "brand": "CRAB4U  ·  AI THIS MONTH",
+  "thumbnail": {"kicker": "AI this month", "line1": "Spot an AI scam", "line2": "in 10 seconds", "tag": "Simple guide for everyone"},
+  "scenes": [
+    {"type": "title", "dur": 5, "chapter": "Intro", "kicker": "Example layout", "line1": "How to spot", "line2": "an AI voice scam", "sub": "A simple guide for everyone, in five minutes"},
+    {"type": "chapter", "dur": 3.5, "chapter": "What it is", "number": "01", "title": "What is a voice scam?", "sub": "And why it is easier to fall for now"},
+    {"type": "point", "dur": 9, "kicker": "In plain words", "title": "A fake call in a real voice", "body": "Scammers copy a voice from a short video online. Then they call a family member, sound upset, and ask for money fast.", "note": "A few seconds of audio can be enough to copy a voice."},
+    {"type": "compare", "dur": 9, "kicker": "Real or fake?", "title": "Spot the warning signs", "a_label": "Scam call", "a_text": "It's me. I'm in trouble. Please send money now and don't tell anyone.", "b_label": "What to do", "b_text": "Hang up. Call them back on the number you already have.", "strike_a": true},
+    {"type": "headlines", "dur": 9, "chapter": "Other tips", "kicker": "Also worth knowing", "title": "Quick tips", "items": [{"date": "Tip 1", "text": "Agree a family code word that only you know."}, {"date": "Tip 2", "text": "Banks will never ask you to move money to keep it safe."}, {"date": "Tip 3", "text": "Slow down. Pressure to act fast is the biggest warning sign."}]},
+    {"type": "stat", "dur": 7, "kicker": "Remember", "number": "1", "label": "call back on a number you trust stops most of these scams", "source": "Example scene for the template"},
+    {"type": "steps", "dur": 8, "kicker": "If it happens", "title": "What to do next", "items": ["Do not send money or codes", "Call the person on a number you know", "Tell your bank straight away if you paid"]},
+    {"type": "cta", "dur": 7, "chapter": "Before you go", "headline": "Want AI text that reads like a person?", "big": "HumaniseA", "sub": "Free instructions for ChatGPT, Claude, Gemini and Copilot", "pill": "github.com/crab4uin/humanisea", "small": "Link in the description"},
+    {"type": "end", "dur": 5, "kicker": "First Sunday of every month", "title": "Subscribe for a monthly AI catch-up", "pill": "Subscribe", "credit": "Made by Crab4u", "small": "Plus a short video every Saturday"}
+  ]
+}
