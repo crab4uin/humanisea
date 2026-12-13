@@ -1,6 +1,6 @@
-# Crab4u video templates
+# AI in Life video templates
 
-This folder holds the templates for the Crab4u AI videos: animated text over original background music, in the same style as the HumaniseA videos.
+This folder holds the templates for the AI in Life videos (creator credit: Crab4u): animated text over original background music, in the same style as the HumaniseA videos.
 
 - **Weekly Shorts:** vertical, 1080×1920. See `example.json`.
 - **Monthly roundup:** horizontal, 1920×1080, with chapters and a thumbnail. Set `"format": "landscape"`, and see `example_monthly.json`.
