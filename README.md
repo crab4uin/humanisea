@@ -4,6 +4,11 @@ HumaniseA is a set of instructions that gets an AI assistant to write, or rewrit
 
 It works with Claude, ChatGPT, Gemini, Copilot and most other assistants.
 
+## Watch
+
+- [Part 1: 6 signs your writing sounds like AI](https://youtube.com/shorts/1BQ5NtifQZw) (54 seconds)
+- [Part 2: How to use HumaniseA in ChatGPT, Gemini, Claude and Copilot](https://youtube.com/shorts/-xZDVH6VfbM) (60 seconds)
+
 ## Download
 
 Get the latest files from the [Releases page](../../releases/latest):
